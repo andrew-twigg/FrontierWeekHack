@@ -16,7 +16,31 @@ The scenario is a Guest Operations use case where customers who are experiencing
 
 ## Mission
 
+Your mission: **Build an AI agent using Microsoft Foundry** to investigate Guests' access issues and help Guest Ops prioritise and handle incoming calls.
+
 ![mission](images/mission.drawio.svg)
+
+The agent will:
+
+1. **Investigate the issue** — Read the transcript and use mock CRM and CIAM tools to retrieve the Guest's tier, customer record and relevant account information.
+2. **Assess security severity** — Use the available evidence and security guidance in its instructions to identify potential security concerns, explaining its reasoning and any uncertainty.
+3. **Prepare a report** — Summarise the issue, findings and recommended next steps for Guest Ops to review before helping the Guest.
+
+A simple queue rule combines the agent's severity assessment with the CRM tier: suspected account compromise takes precedence regardless of tier; other calls are ordered by tier (Tier 3 first, followed by Tier 2 and Tier 1), then waiting time. If the evidence or tier is unavailable, flag the call for human review rather than guessing. Guest Ops remains responsible for deciding what action to take.
+
+For the hackathon, the waiting calls and transcripts are simulated, and the CRM and CIAM interfaces use fictional mock data. The agent's tools are read-only; it does not change Guest accounts or process audio.
+
+## The Calls
+
+| Call | Guest | Tier | Reported issue | Expected handling |
+|------|-------|------|----------------|-------------------|
+| CALL-001 | Amelia Hart | Tier 3 | Password reset email not received | Routine access issue; prioritise by tier |
+| CALL-002 | Daniel Chen | Tier 1 | Unrecognised sign-in notification | Suspected account compromise; prioritise regardless of tier |
+| CALL-003 | Priya Shah | Tier 3 | Account locked after failed sign-in attempts | Investigate account status; prioritise by tier unless evidence indicates a security concern |
+| CALL-004 | Marcus Reed | Tier 2 | Unable to sign in to the app | Investigate CIAM and CRM records; prioritise by tier |
+| CALL-005 | Sofia Williams | Unknown | Unable to access her account; no matching CRM record found | Flag for human review; do not guess the tier |
+
+These are fictional example cases for the demo, not records from live systems.
 
 ## References
 
