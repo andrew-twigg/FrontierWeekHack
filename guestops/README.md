@@ -43,6 +43,34 @@ For the hackathon, the waiting calls and transcripts are simulated, and the CRM 
 
 These are fictional example cases for the demo, not records from live systems.
 
+## Draft SDK Implementation
+
+[agents.py](agents.py) follows the factory lab's Foundry SDK pattern and defines three agents for review:
+
+- **Severity Classification Agent** — Reads call context only; has no backend tools.
+- **Prioritisation Agent** — Calls `lookup_guest_record` against mock CRM to retrieve the tier and combines it with severity. Both prioritisation and investigation use the same CRM interface.
+- **Investigation Agent** — Calls `lookup_guest_record` and `check_identity_account` to prepare the Guest Ops report, preserving the earlier severity and priority.
+
+[call_data.json](call_data.json) contains fictional transcripts, waiting times and separate mock CRM and CIAM records. Each call independently passes through severity assessment, CRM-enriched prioritisation and investigation. The application then sorts completed reports for Guest Ops by priority category, tier descending and waiting time descending, with call ID as a tie-breaker. Human-review cases are ordered by waiting time rather than tier. Priorities are not prefilled in the mock data.
+
+The demo processes calls sequentially for simplicity. Digital processing can be parallelised in a future implementation; the priority queue represents the handoff to the human colleague, not the order of investigation.
+
+The draft places unknown-severity or missing-tier cases in a human-review group after suspected compromise and before routine calls. High-severity calls remain first even when their tier is missing. This fallback policy is proposed for review.
+
+Preview the instructions and tool assignments without making Azure calls:
+
+```bash
+python guestops/agents.py --preview
+```
+
+After reviewing, use the repository's existing dependencies, Azure authentication and `.env` configuration (`PROJECT_CONNECTION_STRING` and `MODEL_DEPLOYMENT_NAME`) to run:
+
+```bash
+python guestops/agents.py --run
+```
+
+Running creates three Foundry agent versions and invokes the mock-call workflow. Versions remain visible in Foundry unless `--cleanup` is supplied. Mock functions execute locally in the script; the Foundry portal cannot execute them on its own. The script prints one JSON output report containing the ordered reports. Call identifiers come from the input, severity and tier/priority come from their respective stages, and investigation supplies the findings; agents do not assign queue ranks. Live model behaviour still needs evaluation.
+
 ## Architecture
 
 ![architecture](images/architecture.drawio.svg)
