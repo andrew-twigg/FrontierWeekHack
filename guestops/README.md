@@ -32,15 +32,19 @@ For the hackathon, the waiting calls and transcripts are simulated, and the CRM 
 
 ## The Calls
 
-| Call | Guest | Tier | Reported issue | Expected handling |
-|------|-------|------|----------------|-------------------|
-| CALL-001 | Amelia Hart | Tier 3 | Password reset email not received | Routine access issue; prioritise by tier |
-| CALL-002 | Daniel Chen | Tier 1 | Unrecognised sign-in notification | Suspected account compromise; prioritise regardless of tier |
-| CALL-003 | Priya Shah | Tier 3 | Account locked after failed sign-in attempts | Investigate account status; prioritise by tier unless evidence indicates a security concern |
-| CALL-004 | Marcus Reed | Tier 2 | Unable to sign in to the app | Investigate CIAM and CRM records; prioritise by tier |
-| CALL-005 | Sofia Williams | Unknown | Unable to access her account; no matching CRM record found | Flag for human review; do not guess the tier |
+| Call     | Guest          | Tier    | Reported issue                                             | Expected handling                                                                           |
+| -------- | -------------- | ------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| CALL-001 | Amelia Hart    | Tier 3  | Password reset email not received                          | Routine access issue; prioritise by tier                                                    |
+| CALL-002 | Daniel Chen    | Tier 1  | Unrecognised sign-in notification                          | Suspected account compromise; prioritise regardless of tier                                 |
+| CALL-003 | Priya Shah     | Tier 3  | Account locked after failed sign-in attempts               | Investigate account status; prioritise by tier unless evidence indicates a security concern |
+| CALL-004 | Marcus Reed    | Tier 2  | Unable to sign in to the app                               | Investigate CIAM and CRM records; prioritise by tier                                        |
+| CALL-005 | Sofia Williams | Unknown | Unable to access her account; no matching CRM record found | Flag for human review; do not guess the tier                                                |
 
 These are fictional example cases for the demo, not records from live systems.
+
+## Architecture
+
+![architecture](images/architecture.drawio.svg)
 
 ## References
 
