@@ -1,22 +1,32 @@
 {
+  "description": "Fictional demo data. Calls are in arrival order; Graph records are a small mocked subset, not live diagnostics.",
   "calls": [
-    {"call_id": "CALL-001", "guest_id": "GUEST-001", "waiting_minutes": 12, "transcript": "I requested a password reset for the app, but the email hasn't arrived. I haven't noticed anything unusual on my account."},
-    {"call_id": "CALL-002", "guest_id": "GUEST-002", "waiting_minutes": 3, "transcript": "I received a sign-in notification I don't recognise. I think someone has hacked my account."},
-    {"call_id": "CALL-003", "guest_id": "GUEST-003", "waiting_minutes": 8, "transcript": "I typed my password incorrectly several times and now my account says it is locked. Those attempts were all me."},
-    {"call_id": "CALL-004", "guest_id": "GUEST-004", "waiting_minutes": 15, "transcript": "I can sign in on the website, but the app displays an error when I try to sign in."},
-    {"call_id": "CALL-005", "guest_id": "GUEST-005", "waiting_minutes": 10, "transcript": "I cannot access my account. I signed up recently and need help getting into the app."}
+    {"call_id": "CALL-001", "email": "amelia.hart@example.com", "transcript": "I requested a password reset for the app, but the email hasn't arrived. I haven't noticed anything unusual on my account."},
+    {"call_id": "CALL-002", "email": "daniel.chen@example.com", "transcript": "I received a sign-in notification I don't recognise. I think someone has hacked my account."},
+    {"call_id": "CALL-003", "email": "priya.shah@example.com", "transcript": "I typed my password incorrectly several times and now my account says it is locked. Those attempts were all me."},
+    {"call_id": "CALL-004", "email": "marcus.reed@example.com", "transcript": "I can sign in on the website, but the app displays an error when I try to sign in."},
+    {"call_id": "CALL-005", "email": "sofia.williams@example.com", "transcript": "I cannot access my account. I signed up recently and need help getting into the app."}
   ],
-  "crm": {
-    "GUEST-001": {"name": "Amelia Hart", "tier": 3, "identity_guest_id": "GUEST-001", "open_cases": []},
-    "GUEST-002": {"name": "Daniel Chen", "tier": 1, "identity_guest_id": "GUEST-002", "open_cases": []},
-    "GUEST-003": {"name": "Priya Shah", "tier": 3, "identity_guest_id": "GUEST-003", "open_cases": []},
-    "GUEST-004": {"name": "Marcus Reed", "tier": 2, "identity_guest_id": "GUEST-004", "open_cases": ["App sign-in error reported yesterday"]}
-  },
-  "ciam": {
-    "GUEST-001": {"account_status": "active", "email_verified": true, "recent_events": ["Password reset requested; email delivery deferred"], "failed_sign_ins": 0},
-    "GUEST-002": {"account_status": "active", "email_verified": true, "recent_events": ["Successful sign-in from a new device"], "failed_sign_ins": 2},
-    "GUEST-003": {"account_status": "temporarily_locked", "email_verified": true, "recent_events": ["Temporary lock following repeated failed sign-ins"], "failed_sign_ins": 5},
-    "GUEST-004": {"account_status": "active", "email_verified": true, "recent_events": ["Successful web sign-in", "App token exchange failed"], "failed_sign_ins": 0},
-    "GUEST-005": {"account_status": "active", "email_verified": true, "recent_events": ["Account created recently"], "failed_sign_ins": 0}
+  "crm": [
+    {"guest_id": "GUEST-001", "email": "amelia.hart@example.com", "name": "Amelia Hart", "tier": 3},
+    {"guest_id": "GUEST-002", "email": "daniel.chen@example.com", "name": "Daniel Chen", "tier": 1},
+    {"guest_id": "GUEST-003", "email": "priya.shah@example.com", "name": "Priya Shah", "tier": 3},
+    {"guest_id": "GUEST-004", "email": "marcus.reed@example.com", "name": "Marcus Reed", "tier": 2}
+  ],
+  "graph": {
+    "users": [
+      {"id": "11111111-1111-4111-8111-111111111111", "displayName": "Amelia Hart", "accountEnabled": true, "mail": null, "identities": [{"signInType": "emailAddress", "issuer": "exclusiveretail.onmicrosoft.com", "issuerAssignedId": "amelia.hart@example.com"}]},
+      {"id": "22222222-2222-4222-8222-222222222222", "displayName": "Daniel Chen", "accountEnabled": true, "mail": null, "identities": [{"signInType": "emailAddress", "issuer": "exclusiveretail.onmicrosoft.com", "issuerAssignedId": "daniel.chen@example.com"}]},
+      {"id": "33333333-3333-4333-8333-333333333333", "displayName": "Priya Shah", "accountEnabled": true, "mail": null, "identities": [{"signInType": "emailAddress", "issuer": "exclusiveretail.onmicrosoft.com", "issuerAssignedId": "priya.shah@example.com"}]},
+      {"id": "44444444-4444-4444-8444-444444444444", "displayName": "Marcus Reed", "accountEnabled": true, "mail": null, "identities": [{"signInType": "emailAddress", "issuer": "exclusiveretail.onmicrosoft.com", "issuerAssignedId": "marcus.reed@example.com"}]},
+      {"id": "55555555-5555-4555-8555-555555555555", "displayName": "Sofia Williams", "accountEnabled": true, "mail": null, "identities": [{"signInType": "emailAddress", "issuer": "exclusiveretail.onmicrosoft.com", "issuerAssignedId": "sofia.williams@example.com"}]}
+    ],
+    "sign_ins": [
+      {"id": "SIGNIN-001", "userId": "11111111-1111-4111-8111-111111111111", "createdDateTime": "2026-12-03T08:00:00Z", "appDisplayName": "Exclusive Retail Web", "status": {"errorCode": 0}},
+      {"id": "SIGNIN-002", "userId": "22222222-2222-4222-8222-222222222222", "createdDateTime": "2026-12-03T08:01:00Z", "appDisplayName": "Exclusive Retail Web", "deviceDetail": {"deviceId": "", "browser": "Firefox", "operatingSystem": "Linux"}, "status": {"errorCode": 0}},
+      {"id": "SIGNIN-003", "userId": "33333333-3333-4333-8333-333333333333", "createdDateTime": "2026-12-03T08:02:00Z", "appDisplayName": "Exclusive Retail App", "status": {"errorCode": 50053, "failureReason": "Account locked after repeated failed sign-in attempts"}},
+      {"id": "SIGNIN-004", "userId": "44444444-4444-4444-8444-444444444444", "createdDateTime": "2026-12-03T08:03:00Z", "appDisplayName": "Exclusive Retail Web", "status": {"errorCode": 0}},
+      {"id": "SIGNIN-005", "userId": "44444444-4444-4444-8444-444444444444", "createdDateTime": "2026-12-03T08:04:00Z", "appDisplayName": "Exclusive Retail App", "status": {"errorCode": 50011, "failureReason": "Reply URL does not match the configured reply URLs"}}
+    ]
   }
 }

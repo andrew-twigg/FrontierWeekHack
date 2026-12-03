@@ -60,13 +60,13 @@ Incoming call: call ID + email + transcript
     → Report for Guest Ops, in arrival order
 ```
 
-The CRM tool looks up a Guest by email and returns their ID, tier and identity linkage. The investigation tools expose a small, clearly labelled subset of mocked Microsoft Graph responses relevant to the demo cases. They should not imply that Graph provides email-delivery or app diagnostics that are not present in the returned evidence.
+The CRM tool looks up a Guest by email and returns their Guest ID and tier. Entra identity resolution is separate and uses the incoming email. The investigation tools expose a small, clearly labelled subset of mocked Microsoft Graph responses relevant to the demo cases. They should not imply that Graph provides email-delivery or app diagnostics that are not present in the returned evidence.
 
 Process calls sequentially for the demo and collect the reports in input order. There is no final priority sort. Evaluate summary accuracy, correct Guest lookup, and whether investigation conclusions are grounded in tool results.
 
-**Implementation status:** [agents.py](agents.py) and [call_data.json](call_data.json) still implement the earlier three-agent design and must be updated to match this simplified scenario. The scenario, mission and architecture diagrams may also still show the earlier design.
+[agents.py](agents.py) implements the two-agent workflow. [call_data.json](call_data.json) contains calls in arrival order, email-indexed CRM profiles and separate mock Graph users and sign-in logs. The investigation tools are `resolve_identity`, `check_identity_account` and `get_sign_in_logs`; account-specific tool calls require a unique resolved Entra user ID.
 
-The existing script's `--preview` option displays its current instructions without Azure calls; `--run` creates and invokes the earlier three-agent workflow, not the simplified design described above. Mock tools execute locally in Python; the Foundry portal cannot execute those functions on its own.
+Preview instructions without Azure calls using `python guestops/agents.py --preview`. Use `python guestops/agents.py --run` to create and invoke the two agents with the repository's existing Azure authentication and `.env` configuration. Add `--cleanup` to delete the versions created by that run. The script prints reports in arrival order. Mock tools execute locally in Python; the Foundry portal cannot execute those functions on its own. Live model behaviour still needs evaluation.
 
 ## References
 
