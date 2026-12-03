@@ -90,6 +90,16 @@ Agent workflow trigger options, either:
 | 5    | CIAM                 | MFA/OTP code not received                                  | Guest does not receive the one-time passcode required to complete sign-in or registration.       |
 | 6    | CIAM                 | Guest account locked after failed login attempts           | Guest is locked out after multiple incorrect password attempts and cannot self-unlock.           |
 
+### Next Steps
+
+1. Setup solution repo.
+2. Infrastructure.
+3. Create a workflow agent using MAF workflow hosted as a Hosted Agent.
+4. Scaffold agents with mocks.
+5. Build interface into the Entra CIAM (Graph API?).
+6. Add tools to agent for CIAM diagnostics.
+7. Expose the workflow agent (how? Do we need a custom UI?)
+
 ## References
 
 [icons](https://icon-sets.iconify.design/fluent/?suffixes=24+Regular)
