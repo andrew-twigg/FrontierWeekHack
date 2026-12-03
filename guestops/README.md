@@ -81,14 +81,14 @@ Agent workflow trigger options, either:
 
 ### Failure Point
 
-| #    | Component / Category | Failure Point                          | User-Facing Symptoms                                                                 |
-| :--- | -------------------- | -------------------------------------- | ------------------------------------------------------------------------------------ |
-| 1    | CIAM                 | Guest unable to register a new account | Guest reports the sign-up process failing, hanging, or erroring out partway through. |
-| 2    | CIAM                 |                                        |                                                                                      |
-| 3    | CIAM                 |                                        |                                                                                      |
-| 4    | CIAM                 |                                        |                                                                                      |
-| 5    | CIAM                 |                                        |                                                                                      |
-| 6    | CIAM                 |                                        |                                                                                      |
+| #    | Component / Category | Failure Point                                              | User-Facing Symptoms                                                                             |
+| :--- | -------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 1    | CIAM                 | Guest unable to register a new account                     | Guest reports the sign-up process failing, hanging, or erroring out partway through.             |
+| 2    | CIAM                 | Guest unable to sign in to existing account                | Guest with an existing account cannot log in, reported as 'I can't log into the app.'            |
+| 3    | CIAM                 | Password reset email not received or link not working      | Guest requests a password reset and does not receive the email, or the reset link errors out.    |
+| 4    | CIAM                 | Guest repeatedly logged out / session expiring too quickly | Guest reports being logged out of the app unexpectedly and frequently, disrupting their session. |
+| 5    | CIAM                 | MFA/OTP code not received                                  | Guest does not receive the one-time passcode required to complete sign-in or registration.       |
+| 6    | CIAM                 | Guest account locked after failed login attempts           | Guest is locked out after multiple incorrect password attempts and cannot self-unlock.           |
 
 ## References
 
