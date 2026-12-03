@@ -73,3 +73,22 @@ For custom web apps where MAF code calls downstream APIs directly (requires host
 *   **Fail closed (no silent fallback):** If a delegated token is missing, expired, or rejected, return an error—never fall back to the agent's own managed/application identity.
 *   **Align auth with UI choice:** Choose **Option 1 (MCP/Toolbox)** if you plan to publish to Teams or M365 Copilot.
 *   **Least-privilege scopes:** Constrain the delegated scopes granted to the agent/blueprint (e.g., read-only on customer records) even when high-privilege staff use the agent.
+
+## 5. Entra External ID (CIAM) Integration
+
+There is **no native, out-of-the-box Foundry connector or tool** for **Microsoft Entra External ID (CIAM)**. Foundry's built-in identity plumbing (**Entra Agent ID** and `AgentOnBehalfOfUser`) is designed for **Entra Workforce** tenants.
+
+Integration depends on the direction of access:
+
+### 1. Workforce Staff Reading/Managing Customer Accounts in External ID
+Because IT service desk staff sit in a **Workforce tenant** and customer accounts live in a separate **External ID tenant**, integrate via **Microsoft Graph API** wrapped in a custom **MCP server** or MAF tool. A Workforce delegated token cannot directly call Graph in an External ID tenant, so use one of two patterns:
+
+*   **Authorized MCP/API Broker *(Most Common)*:** Staff authenticate to the MCP server using their Workforce token (via Foundry delegated auth). The MCP server validates the staff member's Workforce roles/groups and logs the actor, then calls Microsoft Graph in the External ID tenant using a tightly scoped, least-privilege app registration registered in that External ID tenant (e.g., `User.Read.All`, `UserAuthenticationMethod.Read.All`).
+*   **Delegated Cross-Tenant Admin:** Invite service desk staff as B2B guests into the External ID tenant with scoped roles (e.g., Helpdesk Administrator) so they can obtain delegated tokens directly against that tenant (adds guest-lifecycle management overhead).
+
+### 2. Authenticating External (Customer) Users to a Foundry Agent
+Foundry's native endpoints expect a Workforce Entra token (`https://ai.azure.com/.default`). To support customer-facing scenarios, place a **middle-tier backend or Azure API Management (APIM)** in front of Foundry:
+
+*   The web app signs the customer in with Entra External ID and validates their token.
+*   The backend calls Foundry using its own Workforce workload identity, passing the customer's External ID OBO token (or pre-fetched customer data) to downstream resource APIs.
+*   For remote MCP servers secured by Entra External ID, use an **APIM OAuth front-door pattern** to supply the required RFC 9728 / RFC 8414 metadata shims (since Entra External ID does not natively support Dynamic Client Registration or CIBA).
