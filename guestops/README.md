@@ -35,13 +35,13 @@ Guest tier is included only as customer context in the handoff and report. It do
 
 ## The Calls
 
-| Call | Guest | Incoming email | Tier from CRM | Reported issue | Expected investigation |
-|------|-------|----------------|---------------|----------------|------------------------|
-| CALL-001 | Amelia Hart | amelia.hart@example.com | Tier 3 | Password reset email not received | Check relevant account information; distinguish observed facts from possible email-delivery causes |
-| CALL-002 | Daniel Chen | daniel.chen@example.com | Tier 1 | Unrecognised sign-in notification | Investigate available sign-in evidence; recommend security escalation without claiming a confirmed hack |
-| CALL-003 | Priya Shah | priya.shah@example.com | Tier 3 | Account locked after failed sign-in attempts | Investigate account status and available failed-sign-in evidence; recommend safe recovery steps |
-| CALL-004 | Marcus Reed | marcus.reed@example.com | Tier 2 | Unable to sign in to the app | Investigate identity-account evidence and distinguish app-specific issues from account-wide issues |
-| CALL-005 | Sofia Williams | sofia.williams@example.com | Unknown | Unable to access her account; no matching CRM record found | Report the missing CRM match and recommend manual review; do not invent Guest details |
+| Call     | Guest          | Incoming email             | Tier from CRM | Reported issue                                             | Expected investigation                                                                                  |
+| -------- | -------------- | -------------------------- | ------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| CALL-001 | Amelia Hart    | amelia.hart@example.com    | Tier 3        | Password reset email not received                          | Check relevant account information; distinguish observed facts from possible email-delivery causes      |
+| CALL-002 | Daniel Chen    | daniel.chen@example.com    | Tier 1        | Unrecognised sign-in notification                          | Investigate available sign-in evidence; recommend security escalation without claiming a confirmed hack |
+| CALL-003 | Priya Shah     | priya.shah@example.com     | Tier 3        | Account locked after failed sign-in attempts               | Investigate account status and available failed-sign-in evidence; recommend safe recovery steps         |
+| CALL-004 | Marcus Reed    | marcus.reed@example.com    | Tier 2        | Unable to sign in to the app                               | Investigate identity-account evidence and distinguish app-specific issues from account-wide issues      |
+| CALL-005 | Sofia Williams | sofia.williams@example.com | Unknown       | Unable to access her account; no matching CRM record found | Report the missing CRM match and recommend manual review; do not invent Guest details                   |
 
 These are fictional example cases for the demo, not records from live systems.
 
@@ -67,6 +67,28 @@ Process calls sequentially for the demo and collect the reports in input order. 
 [agents.py](agents.py) implements the two-agent workflow. [call_data.json](call_data.json) contains calls in arrival order, email-indexed CRM profiles and separate mock Graph users and sign-in logs. The investigation tools are `resolve_identity`, `check_identity_account` and `get_sign_in_logs`; account-specific tool calls require a unique resolved Entra user ID.
 
 Preview instructions without Azure calls using `python guestops/agents.py --preview`. Use `python guestops/agents.py --run` to create and invoke the two agents with the repository's existing Azure authentication and `.env` configuration. Add `--cleanup` to delete the versions created by that run. The script prints reports in arrival order. Mock tools execute locally in Python; the Foundry portal cannot execute those functions on its own. Live model behaviour still needs evaluation.
+
+## Production Use Case
+
+### Workflow
+
+Guest reports incident through existing process and the incident is created in IT Service Desk Service Now.
+
+Agent workflow trigger options, either:
+
+- ServiceNow integration to get call context, and add details to the ticket,
+- Agent chat interface allowing Guest Ops to interact with the agent.
+
+### Failure Point
+
+| #    | Component / Category | Failure Point                          | User-Facing Symptoms                                                                 |
+| :--- | -------------------- | -------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1    | CIAM                 | Guest unable to register a new account | Guest reports the sign-up process failing, hanging, or erroring out partway through. |
+| 2    | CIAM                 |                                        |                                                                                      |
+| 3    | CIAM                 |                                        |                                                                                      |
+| 4    | CIAM                 |                                        |                                                                                      |
+| 5    | CIAM                 |                                        |                                                                                      |
+| 6    | CIAM                 |                                        |                                                                                      |
 
 ## References
 
